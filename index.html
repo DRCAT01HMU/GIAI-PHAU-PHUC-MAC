@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Khám Phá Giải Phẫu Bụng & Phúc Mạc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .flowchart-item {
+            border: 2px solid;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .flowchart-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .flowchart-arrow {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #588B8B;
+            align-self: center;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#C8553D] mb-2">Khám Phá Giải Phẫu Bụng & Phúc Mạc</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">Một hành trình trực quan đi sâu vào cấu trúc và chức năng của thành bụng, vùng bẹn và khoang phúc mạc.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <section class="card md:col-span-2 lg:col-span-3">
+                <h2 class="text-2xl font-bold text-[#00A6A6] mb-4">Các Lớp Của Thành Bụng Trước Bên</h2>
+                <p class="mb-6 text-gray-600">Thành bụng không chỉ là một lớp da, mà là một cấu trúc phức tạp gồm nhiều lớp cơ, mạc và mô, đóng vai trò bảo vệ các tạng bên trong và duy trì áp lực ổ bụng. Dưới đây là thứ tự các lớp từ nông vào sâu.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 gap-4 items-center text-sm md:text-base">
+                    <div class="flowchart-item border-[#F28F3B] text-[#F28F3B]">Da</div>
+                    <div class="flowchart-arrow hidden sm:block">→</div>
+                    <div class="flowchart-item border-[#F26419] text-[#F26419]">Mạc nông (Camper & Scarpa)</div>
+                    <div class="flowchart-arrow hidden sm:block">→</div>
+                    <div class="flowchart-item border-[#C8553D] text-[#C8553D]">3 Lớp Cơ Dẹt (Chéo ngoài, Chéo trong, Ngang bụng)</div>
+                    <div class="flowchart-arrow hidden sm:block col-start-2">→</div>
+                    <div class="flowchart-item border-[#588B8B] text-[#588B8B] sm:col-start-3">Mạc ngang</div>
+                    <div class="flowchart-arrow hidden sm:block">→</div>
+                    <div class="flowchart-item border-[#00A6A6] text-[#00A6A6]">Phúc mạc</div>
+                </div>
+            </section>
+
+            <section class="card lg:col-span-2">
+                <h2 class="text-2xl font-bold text-[#00A6A6] mb-4">Thoát Vị Bẹn: Phân Tích Tỷ Lệ</h2>
+                <p class="mb-6 text-gray-600">Thoát vị bẹn là tình trạng các tạng trong ổ bụng chui qua một điểm yếu ở thành bụng vùng bẹn. Thoát vị bẹn gián tiếp, thường do bẩm sinh, là loại phổ biến nhất.</p>
+                <div class="chart-container">
+                    <canvas id="herniaTypeChart"></canvas>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2 class="text-2xl font-bold text-[#00A6A6] mb-4">Đường Đi Của Thoát Vị</h2>
+                <p class="mb-6 text-gray-600">Sự khác biệt cốt lõi giữa thoát vị gián tiếp và trực tiếp nằm ở mối liên quan với động mạch thượng vị dưới.</p>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-bold text-[#F28F3B]">GIÁN TIẾP (Bẩm sinh)</h3>
+                        <p class="text-sm">Tạng chui qua lỗ bẹn sâu, nằm <span class="font-bold text-red-600">BÊN NGOÀI</span> động mạch thượng vị dưới, đi trong ống bẹn.</p>
+                    </div>
+                    <div class="relative p-4 border-2 border-dashed border-gray-300 rounded-lg">
+                        <div class="absolute top-2 right-2 text-xs font-semibold text-gray-500">Ống Bẹn</div>
+                        <div class="h-1 w-full bg-[#588B8B] my-2 rounded-full relative">
+                            <span class="absolute -top-5 left-1/2 -translate-x-1/2 text-xs bg-white px-1">ĐM Thượng Vị Dưới</span>
+                        </div>
+                        <div class="absolute top-10 left-2 text-sm text-[#F28F3B]">Lỗ bẹn sâu →</div>
+                        <div class="absolute top-10 right-2 text-sm text-[#C8553D]">← Lỗ bẹn nông</div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#C8553D]">TRỰC TIẾP (Mắc phải)</h3>
+                        <p class="text-sm">Tạng chui qua thành bụng sau yếu (tam giác Hesselbach), nằm <span class="font-bold text-blue-600">BÊN TRONG</span> động mạch thượng vị dưới.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="text-2xl font-bold text-[#00A6A6] mb-4">Phân Loại Tạng Phúc Mạc</h2>
+                <p class="mb-6 text-gray-600">Các tạng trong ổ bụng được phân loại dựa trên mối liên quan với phúc mạc, quyết định sự di động của chúng.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="font-bold text-[#F26419] mb-2">Trong Phúc Mạc</h3>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>Dạ dày</li>
+                            <li>Hỗng tràng, Hồi tràng</li>
+                            <li>Đại tràng ngang</li>
+                            <li>Gan, Lách</li>
+                            <li>Ruột thừa</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#588B8B] mb-2">Ngoài/Sau Phúc Mạc</h3>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>Thận, Niệu quản</li>
+                            <li>Tụy (trừ đuôi)</li>
+                            <li>Tá tràng (trừ D1)</li>
+                            <li>Đại tràng lên/xuống</li>
+                            <li>Động mạch chủ, TM chủ dưới</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card flex flex-col items-center justify-center text-center">
+                <div class="text-6xl mb-4">🛡️</div>
+                <h2 class="text-2xl font-bold text-[#00A6A6] mb-2">Mạc Nối Lớn</h2>
+                <p class="text-gray-600">Được mệnh danh là <span class="font-bold text-[#C8553D]">"Cảnh sát của ổ bụng"</span>, mạc nối lớn có khả năng di chuyển đến các vùng viêm nhiễm để bao bọc, khu trú ổ nhiễm trùng, ngăn không cho lan rộng.</p>
+            </section>
+
+            <section class="card">
+                <h2 class="text-2xl font-bold text-[#00A6A6] mb-4">Các Vị Trí Tụ Dịch Phổ Biến</h2>
+                <p class="mb-6 text-gray-600">Do ảnh hưởng của trọng lực và các cấu trúc giải phẫu, dịch bệnh lý (máu, mủ) trong ổ bụng có xu hướng đọng lại ở những vùng thấp và kín đáo.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="fluidCollectionChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card md:col-span-2 lg:col-span-3">
+                <h2 class="text-2xl font-bold text-[#00A6A6] mb-4">Ứng Dụng Lâm Sàng Nổi Bật</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+                    <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-[#588B8B]">
+                        <h3 class="font-bold text-lg text-[#588B8B] mb-2">Thẩm Phân Phúc Mạc (Lọc Màng Bụng)</h3>
+                        <p class="text-gray-700">Tận dụng phúc mạc như một màng lọc sinh học. Dịch lọc được đưa vào ổ bụng, các chất thải từ máu sẽ khuếch tán vào dịch lọc qua màng phúc mạc và sau đó được dẫn lưu ra ngoài. Đây là một phương pháp điều trị hiệu quả cho bệnh nhân suy thận mạn.</p>
+                    </div>
+                    <div class="bg-orange-50 p-6 rounded-lg border-l-4 border-[#F28F3B]">
+                        <h3 class="font-bold text-lg text-[#F28F3B] mb-2">Thoát Vị Trong</h3>
+                        <p class="text-gray-700">Một quai ruột có thể chui vào các ngách phúc mạc (ví dụ: ngách cạnh tá tràng, ngách gian sigma) và bị kẹt lại, gây tắc ruột cơ học. Đây là một cấp cứu ngoại khoa nguy hiểm, cần được chẩn đoán sớm dù không có dấu hiệu thoát vị thành bụng bên ngoài.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>Dữ liệu được tổng hợp dựa theo kiến thức chuẩn Y Hà Nội by TeamDrcat.</p>
+            <p>Đây là sản phẩm trực quan hóa dữ liệu.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label, maxLength) => {
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            let currentLine = '';
+            const lines = [];
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const colorPalette = {
+            primary: '#00A6A6',
+            secondary: '#F28F3B',
+            tertiary: '#C8553D',
+            accent: '#588B8B',
+            highlight: '#F26419',
+            background: 'rgba(0, 166, 166, 0.2)',
+            border: '#00A6A6'
+        };
+
+        const herniaCtx = document.getElementById('herniaTypeChart').getContext('2d');
+        new Chart(herniaCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Thoát vị bẹn gián tiếp', 'Thoát vị bẹn trực tiếp'],
+                datasets: [{
+                    label: 'Tỷ lệ (%)',
+                    data: [75, 25],
+                    backgroundColor: [colorPalette.secondary, colorPalette.accent],
+                    borderColor: [colorPalette.secondary, colorPalette.accent],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%'
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Tỷ lệ các loại thoát vị bẹn'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+
+        const fluidCtx = document.getElementById('fluidCollectionChart').getContext('2d');
+        const fluidLabels = [
+            'Ngách gan-thận (Khoang Morison)', 
+            'Túi cùng tử cung-trực tràng (Douglas)', 
+            'Khoang dưới hoành'
+        ];
+        const wrappedFluidLabels = fluidLabels.map(label => wrapLabel(label, 16));
+
+        new Chart(fluidCtx, {
+            type: 'bar',
+            data: {
+                labels: wrappedFluidLabels,
+                datasets: [{
+                    label: 'Mức độ phổ biến (tương đối)',
+                    data: [90, 85, 70],
+                    backgroundColor: [colorPalette.tertiary, colorPalette.highlight, colorPalette.primary],
+                    borderColor: [colorPalette.tertiary, colorPalette.highlight, colorPalette.primary],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                           display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Mức độ phổ biến của các vị trí tụ dịch'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
